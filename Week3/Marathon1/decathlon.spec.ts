@@ -1,0 +1,26 @@
+import test, { expect } from "@playwright/test";
+
+test('Decathlon ordering',async({ page }) =>{
+    await page.goto('https://www.decathlon.in/')
+    expect(page.url()).toBe('https://www.decathlon.in/')
+    let searchBox = page.locator('//input[@type="search"]')
+    await searchBox.click()
+    expect(searchBox).toBeEnabled()
+    await searchBox.fill('shoes')
+    await searchBox.press('Enter')
+    let pageTitle = await page.title()
+    console.log(pageTitle)
+    // expect(pageTitle).toContain('Search | shoes')
+    expect(pageTitle).toContain('Buy Sporting Goods, Sportswear and Equipments | Download App')
+
+    await page.getByRole('button',{name:'Sport'}).nth(1).click()
+    await page.getByRole('checkbox',{name:'Running 27'}).click()
+    await page.getByRole('button',{name:'Gender'}).click()
+    await page.getByRole('checkbox',{name:'Men 14'}).click()
+    await page.getByRole('button',{name:'Size'}).click()
+    await page.getByRole('checkbox',{name:'10.5 13'}).click()
+    await page.getByRole('button',{name:'Most relevant'}).click()
+    await page.getByRole('option',{name:'Price (low → high)'}).click()
+    await page.getByTestId('product-card:product-card:title').first().click()
+    await page.getByRole('button',{name:'Select size 10.5'}).click()
+})
